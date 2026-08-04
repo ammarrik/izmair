@@ -1,0 +1,19 @@
+{
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "sablehive-dev",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": ["exec", "vite", "dev", "--port", "3130"],
+            "port": 3130,
+            "autoPort": false
+        },
+        {
+            "name": "sablehive-dev-alt",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": ["exec", "vite", "dev", "--port", "3131"],
+            "port": 3131,
+            "autoPort": true
+        }
+    ]
+}

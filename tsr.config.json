@@ -1,0 +1,7 @@
+{
+    "target": "react",
+    "routesDirectory": "./src/routes",
+    "generatedRouteTree": "./src/routes.ts",
+    "routeToken": "layout",
+    "indexToken": "route"
+}

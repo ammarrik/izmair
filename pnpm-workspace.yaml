@@ -1,0 +1,16 @@
+# Not a monorepo — this file exists only to carry pnpm settings. The empty
+# `packages` list is load-bearing: pnpm 10.8+ treats a settings-only workspace
+# file as valid, but pnpm 10.4 and older abort with "packages field missing or
+# empty" unless the key is present. CI images do not always run the pnpm version
+# they advertise, so declare it explicitly.
+packages: []
+
+# Build scripts we allow to run. pnpm 11 reads `allowBuilds` from here; pnpm 10
+# and older read `pnpm.onlyBuiltDependencies` from package.json, so both are
+# kept in sync deliberately.
+allowBuilds:
+    esbuild: true
+    lightningcss: true
+    sharp: true
+    unrs-resolver: false
+    workerd: true
