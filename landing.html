@@ -1,0 +1,2723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>izmair</title>
+    <meta
+      name="description"
+      content="Done-for-you n8n workflows with white-label rights. Import one into a client's stack in under thirty minutes, put your name on it, and bill it every month it runs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------------------------------------------------------------------------
+   Tokens — "sable and honey". Neutrals are warm (hue ~60-82) rather than
+   grey, so paper reads as paper and the amber sits inside the same family
+   instead of on top of it. (From sablehive)
+   --------------------------------------------------------------------------- */
+
+      :root {
+        color-scheme: light;
+
+        /* Surfaces, lightest to deepest */
+        --canvas: oklch(0.968 0.008 82);
+        --surface: oklch(0.996 0.003 82);
+        --sunken: oklch(0.941 0.011 80);
+
+        /* Text */
+        --ink: oklch(0.235 0.014 55);
+        --ink-soft: oklch(0.499 0.016 58);
+        --ink-faint: oklch(0.638 0.014 60);
+
+        /* Hairlines */
+        --line: oklch(0.891 0.011 78);
+        --line-strong: oklch(0.812 0.013 76);
+
+        /* Accent */
+        --honey: oklch(0.818 0.148 78);
+        --honey-hover: oklch(0.771 0.152 72);
+        --honey-tint: oklch(0.953 0.04 88);
+        --honey-ink: oklch(0.517 0.121 60); /* amber that passes on paper */
+        /* Honey is light in both themes, so text on it is dark in both themes. */
+        --on-honey: oklch(0.201 0.028 62);
+
+        /* Support accent — cool counterweight, used only inside diagrams */
+        --teal: oklch(0.522 0.07 190);
+
+        /* Fixed dark panels. These do NOT invert with the theme: a sable block is
+       always a sable block, in either mode. */
+        --sable: oklch(0.219 0.015 58);
+        --sable-deep: oklch(0.168 0.013 58);
+        --sable-ink: oklch(0.962 0.006 84);
+        --sable-ink-soft: oklch(0.742 0.013 70);
+        --sable-line: oklch(0.325 0.013 60);
+
+        --shadow-tint: 0.28 0.02 60;
+
+        --shadow-raised:
+          0 1px 2px oklch(var(--shadow-tint) / 0.05),
+          0 2px 6px -2px oklch(var(--shadow-tint) / 0.06);
+        --shadow-lifted:
+          0 1px 2px oklch(var(--shadow-tint) / 0.06),
+          0 14px 34px -18px oklch(var(--shadow-tint) / 0.22);
+        --shadow-panel: 0 24px 60px -30px oklch(var(--shadow-tint) / 0.35);
+
+        --font-display:
+          "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+        --font-sans:
+          "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
+          "Segoe UI", sans-serif;
+        --font-mono:
+          "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+
+          --canvas: oklch(0.183 0.012 58);
+          --surface: oklch(0.228 0.013 58);
+          --sunken: oklch(0.152 0.011 58);
+
+          --ink: oklch(0.958 0.006 84);
+          --ink-soft: oklch(0.719 0.013 70);
+          --ink-faint: oklch(0.573 0.014 62);
+
+          --line: oklch(0.303 0.013 60);
+          --line-strong: oklch(0.397 0.014 60);
+
+          --honey: oklch(0.806 0.15 80);
+          --honey-hover: oklch(0.852 0.14 82);
+          --honey-tint: oklch(0.286 0.042 72);
+          --honey-ink: oklch(0.845 0.136 82);
+
+          --teal: oklch(0.706 0.076 190);
+
+          /* Lifted, so a sable panel still separates from a dark canvas. */
+          --sable: oklch(0.258 0.015 58);
+          --sable-deep: oklch(0.208 0.013 58);
+          --sable-line: oklch(0.359 0.014 60);
+
+          --shadow-tint: 0 0 0;
+        }
+      }
+
+      /* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.022em;
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        color: inherit;
+      }
+
+      ::selection {
+        background-color: var(--honey);
+        color: oklch(0.235 0.014 55);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--honey-ink);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      /* Prices, counts, figures — keeps columns from jittering. */
+      .nums {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum";
+      }
+
+      /* Small structural label. Sparingly: an eyebrow or a column head, never
+   decoration. */
+      .label {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: 1;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------------------
+   Mount reveals — IntersectionObserver flips data-revealed. The hidden
+   starting state is gated on `scripting: enabled` so content is never
+   invisible without JS, and on no-preference for reduced motion.
+   --------------------------------------------------------------------------- */
+
+      @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+        [data-reveal] {
+          opacity: 0;
+          translate: 0 18px;
+          transition:
+            opacity 0.65s ease-out,
+            translate 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-reveal][data-revealed="true"] {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      @keyframes flow-dash {
+        to {
+          stroke-dashoffset: -22;
+        }
+      }
+
+      .animate-flow-dash {
+        animation: flow-dash 2.4s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-flow-dash {
+          animation: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------------------
+   Layout shell
+   --------------------------------------------------------------------------- */
+
+      .container {
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+
+      .section {
+        padding-top: 5rem;
+      }
+      @media (min-width: 640px) {
+        .section {
+          padding-top: 6rem;
+        }
+      }
+
+      /* ---------------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------------- */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in oklab, var(--canvas) 85%, transparent);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .site-header .container {
+        display: flex;
+        height: 4rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        text-decoration: none;
+        color: var(--ink);
+        transition: opacity 0.15s;
+      }
+      .brand:hover {
+        opacity: 0.8;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-dot {
+        color: var(--honey);
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .header-right {
+          gap: 2rem;
+        }
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .main-nav {
+          gap: 2rem;
+        }
+      }
+
+      .nav-link {
+        position: relative;
+        padding-block: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--ink-soft);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .nav-link:hover {
+        color: var(--ink);
+      }
+      .nav-link.contact {
+        display: none;
+      }
+      @media (min-width: 640px) {
+        .nav-link.contact {
+          display: block;
+        }
+      }
+
+      /* Honey underline on the active route, drawn just below the text. */
+      .nav-link.active {
+        color: var(--ink);
+      }
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.125rem;
+        height: 0.125rem;
+        width: 100%;
+        border-radius: 999px;
+        background: var(--honey);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        font-weight: 500;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.15s ease-out,
+          border-color 0.15s ease-out,
+          color 0.15s ease-out,
+          box-shadow 0.15s ease-out,
+          transform 0.15s ease-out;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--honey);
+        color: var(--on-honey);
+        box-shadow: var(--shadow-raised);
+      }
+      .btn-primary:hover {
+        background: var(--honey-hover);
+        box-shadow: var(--shadow-lifted);
+      }
+
+      .btn-outline {
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+      }
+      .btn-outline:hover {
+        border-color: var(--ink);
+        background: var(--surface);
+      }
+
+      .btn-on-sable {
+        border: 1px solid var(--sable-line);
+        color: var(--sable-ink);
+      }
+      .btn-on-sable:hover {
+        border-color: color-mix(in oklab, var(--sable-ink) 40%, transparent);
+        background: color-mix(in oklab, var(--sable-ink) 10%, transparent);
+      }
+
+      .btn-sm {
+        height: 2rem;
+        padding-inline: 0.875rem;
+        font-size: 0.8125rem;
+      }
+      .btn-md {
+        height: 2.5rem;
+        padding-inline: 1.25rem;
+        font-size: 0.875rem;
+      }
+      .btn-lg {
+        height: 3rem;
+        padding-inline: 1.5rem;
+        font-size: 0.9375rem;
+      }
+
+      /* Quiet inline link — underline sits below the baseline, honey on hover. */
+      .text-link {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--line-strong);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+        transition:
+          color 0.15s,
+          text-decoration-color 0.15s;
+      }
+      .text-link:hover {
+        color: var(--honey-ink);
+        text-decoration-color: var(--honey-ink);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Eyebrow / Section head
+   --------------------------------------------------------------------------- */
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--ink-faint);
+      }
+      .eyebrow::before {
+        content: "";
+        height: 1px;
+        width: 1.5rem;
+        background: var(--honey);
+      }
+      .eyebrow.on-sable {
+        color: var(--sable-ink-soft);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1.25rem;
+      }
+      .section-head h2 {
+        font-size: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .section-head h2 {
+          font-size: 1.75rem;
+        }
+      }
+      .section-head .lead {
+        margin-top: 0.5rem;
+        max-width: 28rem;
+        font-size: 0.875rem;
+        color: var(--ink-soft);
+        line-height: 1.625;
+      }
+      .section-action {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .section-action:hover {
+        color: var(--honey-ink);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Chips
+   --------------------------------------------------------------------------- */
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+
+      /* ---------------------------------------------------------------------------
+   Honeycomb textures & hex mark
+
+   The comb tile is an SVG data URI: Gumroad's sanitizer strips <pattern>
+   from inline SVGs, so the texture lives in CSS backgrounds instead. Stroke
+   colours can't inherit CSS variables inside a background image, so there
+   are light/dark variants of each colour; the element's own opacity does the
+   fade (baked alpha would double at the shared hex edges). Tile geometry is
+   the same as sablehive's: pointy-top hexes, circumradius 14.
+   --------------------------------------------------------------------------- */
+
+      .honeycomb {
+        position: absolute;
+        inset: 0;
+        background-repeat: repeat;
+        background-size: 24.248px 42px;
+        pointer-events: none;
+      }
+      .comb-line {
+        background-image: var(--comb-line-light);
+      }
+      .comb-honey {
+        background-image: var(--comb-honey-light);
+      }
+      .comb-hero {
+        opacity: 0.6;
+      }
+      .comb-steps {
+        opacity: 0.7;
+      }
+      .comb-sable {
+        opacity: 0.09;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .comb-line {
+          background-image: var(--comb-line-dark);
+        }
+        .comb-honey {
+          background-image: var(--comb-honey-dark);
+        }
+        .comb-hero {
+          opacity: 0.4;
+        }
+        .comb-steps {
+          opacity: 0.45;
+        }
+      }
+
+      :root {
+        --comb-line-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224.248%22%20height%3D%2242%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22oklch(0.891%200.011%2078)%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%200)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(12.124%2021)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(0%2042)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%2042)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --comb-line-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224.248%22%20height%3D%2242%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22oklch(0.303%200.013%2060)%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%200)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(12.124%2021)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(0%2042)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%2042)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --comb-honey-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224.248%22%20height%3D%2242%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22oklch(0.818%200.148%2078)%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%200)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(12.124%2021)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(0%2042)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%2042)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --comb-honey-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224.248%22%20height%3D%2242%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22oklch(0.806%200.15%2080)%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%200)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(12.124%2021)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(0%2042)%22%2F%3E%3Cpath%20d%3D%22M0%20-14%2012.124%20-7v14L0%2014-12.124%207v-14L0%20-14Z%22%20transform%3D%22translate(24.248%2042)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      }
+
+      .hex-logo {
+        color: currentColor;
+      }
+      .izmair-logo {
+        display: block;
+        flex: 0 0 auto;
+      }
+
+      /* ---------------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------------- */
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+      @media (min-width: 640px) {
+        .hero {
+          padding-top: 5rem;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        align-items: center;
+        gap: 3rem;
+      }
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr 380px;
+          gap: 4rem;
+        }
+      }
+
+      .hero h1 {
+        margin-top: 1.5rem;
+        max-width: 42rem;
+        font-size: 2rem;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      @media (min-width: 640px) {
+        .hero h1 {
+          font-size: 2.75rem;
+          line-height: 0.98;
+        }
+      }
+      @media (min-width: 1024px) {
+        .hero h1 {
+          font-size: 2.875rem;
+        }
+      }
+      .hero h1 .honey-dot {
+        color: var(--honey-ink);
+      }
+
+      .hero-sub {
+        margin-top: 1.75rem;
+        max-width: 36rem;
+        font-size: 1.0625rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 2.25rem;
+      }
+
+      /* Flow canvas — the product, not decoration */
+      .flow-canvas {
+        position: relative;
+        display: none;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--sunken);
+      }
+      @media (min-width: 1024px) {
+        .flow-canvas {
+          display: block;
+        }
+      }
+
+      .canvas-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 1rem 0;
+      }
+      .canvas-dot {
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 999px;
+        background: var(--honey);
+      }
+      .canvas-title {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+
+      .hero-flow {
+        position: relative;
+        width: 100%;
+        height: 19rem;
+        padding: 0.5rem 1rem 1.25rem;
+      }
+
+      /* Node labels as HTML, not SVG <text>: Gumroad's sanitizer strips <text>.
+   The svg letterboxes its 320x336 viewBox into its content box, so labels
+   are positioned by JS (layoutFlowStage) to mirror that geometry exactly.
+   The static values below are only a no-JS fallback. */
+      .flow-stage {
+        position: absolute;
+        left: 58.6px;
+        top: 43px;
+        width: 262.9px;
+        height: 276px;
+      }
+      .flow-stage span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: 8.2px;
+        line-height: 1;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .flow-stage span[data-align="mid"] {
+        transform: translateX(-50%);
+      }
+
+      /* Hero diagram styling */
+      .flow-canvas svg .wire-base {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.5;
+      }
+      .flow-canvas svg .wire-pulse {
+        fill: none;
+        stroke: var(--honey);
+        stroke-width: 1.5;
+        stroke-dasharray: 2 10;
+        stroke-linecap: round;
+      }
+      .flow-canvas svg .node-shadow {
+        fill: var(--ink);
+        opacity: 0.07;
+      }
+      .flow-canvas svg .node-shell {
+        fill: var(--surface);
+        stroke: var(--line-strong);
+        stroke-width: 1.25;
+      }
+      .flow-canvas svg .node-shell.accent {
+        fill: var(--surface);
+        stroke: var(--honey);
+        stroke-width: 1.25;
+      }
+      .flow-canvas svg .node-tint {
+        fill: var(--honey-tint);
+      }
+      .flow-canvas svg .glyph-ink {
+        fill: var(--ink);
+      }
+      .flow-canvas svg .glyph-honey {
+        fill: var(--honey-ink);
+      }
+      .flow-canvas svg .glyph-stroke {
+        fill: none;
+        stroke: var(--ink-soft);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+      }
+
+      /* Stats — tucked under the hero instead of a separate band */
+      .stats {
+        display: grid;
+        gap: 2rem;
+        margin-top: 4rem;
+        border-top: 1px solid var(--line);
+        padding-top: 2rem;
+      }
+      @media (min-width: 640px) {
+        .stats {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+        }
+      }
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .stat-label {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--ink-soft);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Featured — spotlight + cards
+   --------------------------------------------------------------------------- */
+
+      .featured-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      @media (min-width: 1024px) {
+        /* Spotlight left; the two cards stacked in a single column beside it */
+        .featured-grid {
+          grid-template-columns: 1.3fr 1fr;
+          align-items: stretch;
+        }
+        .featured-grid .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Spotlight: sable panel, the one place the comb goes dark */
+      .spotlight {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--sable);
+        box-shadow: var(--shadow-panel);
+        padding: 1.75rem;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease;
+      }
+      @media (min-width: 640px) {
+        .spotlight {
+          padding: 2.25rem;
+        }
+      }
+      .spotlight:hover {
+        transform: translateY(-2px);
+      }
+
+      .spotlight h3 {
+        position: relative;
+        margin-top: 1.5rem;
+        max-width: 28rem;
+        font-size: 1.875rem;
+        line-height: 1.1;
+        color: var(--sable-ink);
+      }
+      @media (min-width: 640px) {
+        .spotlight h3 {
+          font-size: 2.125rem;
+        }
+      }
+
+      .spotlight .tagline {
+        position: relative;
+        margin-top: 1rem;
+        max-width: 28rem;
+        line-height: 1.625;
+        color: var(--sable-ink-soft);
+      }
+
+      .spotlight ul {
+        position: relative;
+        margin-top: 1.75rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+      .spotlight li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        font-size: 0.875rem;
+        color: var(--sable-ink-soft);
+      }
+      .spotlight li .check {
+        margin-top: 0.125rem;
+        color: var(--honey);
+      }
+
+      .spotlight .foot {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-top: 1.75rem;
+        border-top: 1px solid var(--sable-line);
+        padding-top: 1.25rem;
+      }
+      .spotlight .price {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--sable-ink);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Automation card
+   --------------------------------------------------------------------------- */
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 0.875rem;
+        background: var(--surface);
+        box-shadow: var(--shadow-raised);
+        padding: 1.25rem;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 0.2s ease-out,
+          box-shadow 0.2s ease-out,
+          border-color 0.2s ease-out;
+      }
+      .card:hover {
+        border-color: var(--line-strong);
+        box-shadow: var(--shadow-lifted);
+        transform: translateY(-2px);
+      }
+
+      .card .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .card .price {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .card h3 {
+        margin-top: 1rem;
+        font-size: 1.125rem;
+        line-height: 1.375;
+        color: var(--ink);
+      }
+
+      .card .tagline {
+        margin-top: 0.5rem;
+        flex: 1;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      .card .foot {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+      .card .view {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--honey-ink);
+        transition: color 0.15s;
+      }
+      .card .view .arrow {
+        transition: transform 0.2s ease;
+      }
+      .card:hover .view .arrow {
+        transform: translateX(0.125rem);
+      }
+
+      /* Catalogue grid */
+      .catalog-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      @media (min-width: 640px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .catalog-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* ---------------------------------------------------------------------------
+   How it works
+   --------------------------------------------------------------------------- */
+
+      .steps-panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        background: var(--sunken);
+        padding: 3rem 1.75rem;
+      }
+      @media (min-width: 640px) {
+        .steps-panel {
+          padding: 3.5rem 3rem;
+        }
+      }
+
+      .steps-panel .inner {
+        position: relative;
+      }
+
+      .steps-panel h2 {
+        margin-top: 1.25rem;
+        max-width: 32rem;
+        font-size: 1.875rem;
+        color: var(--ink);
+      }
+      @media (min-width: 640px) {
+        .steps-panel h2 {
+          font-size: 2.125rem;
+        }
+      }
+
+      .steps-list {
+        display: grid;
+        gap: 2.5rem;
+        margin-top: 3rem;
+      }
+      @media (min-width: 640px) {
+        .steps-list {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+      }
+
+      .step {
+        position: relative;
+      }
+      .step h3 {
+        margin-top: 1.25rem;
+        font-size: 1.125rem;
+        color: var(--ink);
+      }
+      .step p {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      /* Honey rail between steps, desktop only. Starts at this badge's
+         right edge and bridges the 2rem grid gap to the next badge. */
+      .step-rail {
+        position: absolute;
+        top: 1.375rem;
+        left: 2.5rem;
+        right: -2rem;
+        display: none;
+        border-top: 1px dashed
+          color-mix(in oklab, var(--honey) 50%, transparent);
+      }
+      @media (min-width: 640px) {
+        .step-rail {
+          display: block;
+        }
+      }
+      .step:last-child .step-rail {
+        display: none;
+      }
+
+      /* Hex badge — the hive cell, reused for step numbers */
+      .hex-badge {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.75rem;
+      }
+      .hex-badge svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hex-badge .wall {
+        fill: var(--surface);
+        stroke: var(--line-strong);
+        stroke-width: 1.5;
+      }
+      .hex-badge .wall.honey {
+        fill: var(--honey);
+        stroke: var(--honey);
+      }
+      .hex-badge .label {
+        position: relative;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .hex-badge .label.honey {
+        color: var(--on-honey);
+      }
+
+      /* ---------------------------------------------------------------------------
+   FAQ
+   --------------------------------------------------------------------------- */
+
+      .faq-grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+      @media (min-width: 1024px) {
+        .faq-grid {
+          grid-template-columns: 20rem 1fr;
+          gap: 4rem;
+        }
+      }
+
+      .faq-sticky {
+        position: static;
+      }
+      @media (min-width: 1024px) {
+        .faq-sticky {
+          position: sticky;
+          top: 7rem;
+          align-self: flex-start;
+        }
+      }
+
+      .faq-sticky h2 {
+        font-size: 1.875rem;
+        color: var(--ink);
+      }
+      @media (min-width: 640px) {
+        .faq-sticky h2 {
+          font-size: 2.125rem;
+        }
+      }
+      .faq-sticky p {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      .accordion {
+        border-top: 1px solid var(--line);
+      }
+
+      .acc-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .acc-trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        border: none;
+        background: transparent;
+        padding-block: 1.25rem;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: left;
+        color: var(--ink);
+        cursor: pointer;
+        transition: color 0.15s;
+        list-style: none;
+      }
+      .acc-trigger::-webkit-details-marker {
+        display: none;
+      }
+      .acc-trigger:hover {
+        color: var(--honey-ink);
+      }
+
+      .acc-indicator {
+        display: flex;
+        flex-shrink: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .acc-chevron {
+        width: 0.875rem;
+        height: 0.875rem;
+        transition: transform 0.2s ease-out;
+      }
+
+      details[open] .acc-indicator {
+        border-color: var(--honey);
+        background: var(--honey);
+        color: var(--on-honey);
+      }
+      details[open] .acc-chevron {
+        transform: rotate(180deg);
+      }
+
+      .acc-content {
+        max-width: 42rem;
+        padding-bottom: 1.5rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      /* ---------------------------------------------------------------------------
+   CTA panel
+   --------------------------------------------------------------------------- */
+
+      /* ---------------------------------------------------------------------------
+   Contact
+   --------------------------------------------------------------------------- */
+
+      .contact-grid {
+        display: grid;
+        gap: 3rem;
+      }
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 20rem 1fr;
+          gap: 4rem;
+        }
+      }
+
+      .contact-intro h2 {
+        margin-top: 1.5rem;
+        font-size: 2.25rem;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      @media (min-width: 640px) {
+        .contact-intro h2 {
+          font-size: 3rem;
+        }
+      }
+      .contact-intro p {
+        margin-top: 1.25rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      .contact-form {
+        max-width: 36rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+        box-shadow: var(--shadow-raised);
+        padding: 2rem;
+      }
+      @media (min-width: 640px) {
+        .contact-form {
+          padding: 2.5rem;
+        }
+      }
+
+      .contact-form .field-row {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .contact-form .field-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        margin-top: 1.5rem;
+      }
+      .field-row .field {
+        margin-top: 0;
+      }
+      .field label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        margin-top: 0.5rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        padding: 0.625rem 0.875rem;
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        line-height: 1.625;
+        color: var(--ink);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 8rem;
+      }
+      .field input::placeholder,
+      .field textarea::placeholder {
+        color: var(--ink-faint);
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--honey);
+        box-shadow: 0 0 0 2px color-mix(in oklab, var(--honey) 40%, transparent);
+      }
+
+      .form-error {
+        margin-top: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--sunken);
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink);
+      }
+
+      .form-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .form-foot .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+      .form-note {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--ink-faint);
+      }
+      .form-note svg {
+        color: var(--honey-ink);
+      }
+
+      /* Sent state */
+      .sent-panel {
+        max-width: 36rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+        box-shadow: var(--shadow-raised);
+        padding: 2rem;
+      }
+      @media (min-width: 640px) {
+        .sent-panel {
+          padding: 2.5rem;
+        }
+      }
+      .sent-panel .izmair-logo {
+        width: 2.25rem;
+        height: auto;
+      }
+      .sent-panel h2 {
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+        color: var(--ink);
+      }
+      .sent-panel p {
+        margin-top: 0.75rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      /* ---------------------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------------------- */
+
+      .site-footer {
+        margin-top: 6rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 2.5rem;
+        padding-block: 3.5rem;
+      }
+      @media (min-width: 640px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1.6fr 1fr 1fr;
+        }
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--ink);
+      }
+      .footer-brand-name {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .footer-blurb {
+        margin-top: 1rem;
+        max-width: 20rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      .footer-col h2 {
+        font-size: 0.6875rem;
+        color: var(--ink-faint);
+      }
+      .footer-col ul {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+      .footer-col a {
+        font-size: 0.875rem;
+        color: var(--ink-soft);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .footer-col a:hover {
+        color: var(--ink);
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-top: 1px solid var(--line);
+        padding-block: 1.5rem;
+        font-size: 0.75rem;
+        color: var(--ink-faint);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================================================================ Header -->
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="#top">
+          <img
+            class="izmair-logo"
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAAD5CAYAAAD7hqMjAAAAAXNSR0IArs4c6QAAAQhlWElmTU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAExAAIAAAA5AAAAcgE7AAIAAAANAAAArIdpAAQAAAABAAAAugAAAAAAAABgAAAAAQAAAGAAAAABQ2FudmEgZG9jPURBSFJ5NzlOS2lBIHVzZXI9VUFHOWJsbUhpTTQgYnJhbmQ9QkFHOWJya2hOM1kAAEFtbWFyYWluY29kZQAAAAaQAAAHAAAABDAyMTCRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAAPegAwAEAAAAAQAAAPkAAAAAnSZFewAAAAlwSFlzAAAOxAAADsQBlSsOGwAACIlpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6QXR0cmliPSJodHRwOi8vbnMuYXR0cmlidXRpb24uY29tL2Fkcy8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT42NTUzNTwvZXhpZjpDb2xvclNwYWNlPgogICAgICAgICA8ZXhpZjpQaXhlbFhEaW1lbnNpb24+NTEyPC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6RXhpZlZlcnNpb24+MDIxMDwvZXhpZjpFeGlmVmVyc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjUxMjwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOkZsYXNoUGl4VmVyc2lvbj4wMTAwPC9leGlmOkZsYXNoUGl4VmVyc2lvbj4KICAgICAgICAgPGV4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjE8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT4yPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+MzwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpPjA8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2V4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgIDxkYzp0aXRsZT4KICAgICAgICAgICAgPHJkZjpBbHQ+CiAgICAgICAgICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+aXptYWlyIC0gMTwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpBbHQ+CiAgICAgICAgIDwvZGM6dGl0bGU+CiAgICAgICAgIDxkYzpjcmVhdG9yPgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaT5BbW1hcmFpbmNvZGU8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2RjOmNyZWF0b3I+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDx0aWZmOlhSZXNvbHV0aW9uPjk2PC90aWZmOlhSZXNvbHV0aW9uPgogICAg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"
+            width="18"
+            height="18"
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="brand-name">izmair<span class="brand-dot">.</span></span>
+        </a>
+        <div class="header-right">
+          <nav class="main-nav" aria-label="Main">
+            <a class="nav-link" href="#catalog">Automations</a>
+            <a class="nav-link contact" href="#contact">Contact</a>
+          </nav>
+          <a class="btn btn-primary btn-sm" href="#catalog">Browse</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============================================================ Hero -->
+      <section class="hero container">
+        <div class="hero-grid">
+          <div data-reveal>
+            <p class="eyebrow label">White-label n8n workflows</p>
+            <h1>
+              Your next $500/month retainer is one workflow away<span
+                class="honey-dot"
+                >.</span
+              >
+            </h1>
+            <p class="hero-sub">
+              Done-for-you n8n workflows with white-label rights. Import one
+              into a client&rsquo;s stack in under thirty minutes, put your name
+              on it, and bill it every month it runs. Unlimited clients, no
+              per-seat fees — and if you can&rsquo;t get it running, we fix it
+              with you.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary btn-lg" href="#catalog">
+                Browse automations
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="btn btn-outline btn-lg" href="#contact"
+                >Commission a custom build</a
+              >
+            </div>
+          </div>
+
+          <!-- Flow canvas — the product, not decoration -->
+          <div class="flow-canvas" data-reveal style="transition-delay: 140ms">
+            <span
+              class="honeycomb comb-line comb-hero"
+              aria-hidden="true"
+            ></span>
+            <div class="canvas-head">
+              <span class="canvas-dot" aria-hidden="true"></span>
+              <span class="canvas-title">Lead qualification</span>
+            </div>
+            <svg class="hero-flow" viewBox="0 0 320 336" aria-hidden="true">
+              <path class="wire-base" d="M160 74 V132" />
+              <path class="wire-pulse animate-flow-dash" d="M160 74 V132" />
+              <path class="wire-base" d="M160 186 C160 228, 58 222, 58 262" />
+              <path
+                class="wire-pulse animate-flow-dash"
+                d="M160 186 C160 228, 58 222, 58 262"
+              />
+              <path class="wire-base" d="M160 186 V262" />
+              <path class="wire-pulse animate-flow-dash" d="M160 186 V262" />
+              <path class="wire-base" d="M160 186 C160 228, 262 222, 262 262" />
+              <path
+                class="wire-pulse animate-flow-dash"
+                d="M160 186 C160 228, 262 222, 262 262"
+              />
+              <g>
+                <rect
+                  class="node-shadow"
+                  x="134"
+                  y="23"
+                  width="54"
+                  height="54"
+                  rx="15"
+                />
+                <rect
+                  class="node-shell"
+                  x="133"
+                  y="20"
+                  width="54"
+                  height="54"
+                  rx="15"
+                  stroke-width="1.25"
+                />
+                <path
+                  class="glyph-ink"
+                  transform="translate(148,35)"
+                  d="M13 2 6 14h5l-1 8 7-12h-5l1-8z"
+                />
+              </g>
+              <g>
+                <rect
+                  class="node-shadow"
+                  x="134"
+                  y="135"
+                  width="54"
+                  height="54"
+                  rx="15"
+                />
+                <rect
+                  class="node-shell accent"
+                  x="133"
+                  y="132"
+                  width="54"
+                  height="54"
+                  rx="15"
+                  stroke-width="1.25"
+                />
+                <rect
+                  class="node-tint"
+                  x="137"
+                  y="136"
+                  width="46"
+                  height="46"
+                  rx="11"
+                />
+                <path
+                  class="glyph-honey"
+                  transform="translate(148,147)"
+                  d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3zM18.5 15l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"
+                />
+              </g>
+              <g>
+                <rect
+                  class="node-shadow"
+                  x="32"
+                  y="265"
+                  width="54"
+                  height="54"
+                  rx="15"
+                />
+                <rect
+                  class="node-shell"
+                  x="31"
+                  y="262"
+                  width="54"
+                  height="54"
+                  rx="15"
+                  stroke-width="1.25"
+                />
+                <g class="glyph-stroke" transform="translate(46,277)">
+                  <ellipse cx="12" cy="6" rx="7" ry="2.8" />
+                  <path d="M5 6v12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6" />
+                  <path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" />
+                </g>
+              </g>
+              <g>
+                <rect
+                  class="node-shadow"
+                  x="134"
+                  y="265"
+                  width="54"
+                  height="54"
+                  rx="15"
+                />
+                <rect
+                  class="node-shell"
+                  x="133"
+                  y="262"
+                  width="54"
+                  height="54"
+                  rx="15"
+                  stroke-width="1.25"
+                />
+                <g class="glyph-stroke" transform="translate(148,277)">
+                  <rect x="7.5" y="2.5" width="9" height="19" rx="2.5" />
+                  <path d="M10.5 18.5h3" />
+                </g>
+              </g>
+              <g>
+                <rect
+                  class="node-shadow"
+                  x="236"
+                  y="265"
+                  width="54"
+                  height="54"
+                  rx="15"
+                />
+                <rect
+                  class="node-shell"
+                  x="235"
+                  y="262"
+                  width="54"
+                  height="54"
+                  rx="15"
+                  stroke-width="1.25"
+                />
+                <path
+                  class="glyph-stroke"
+                  transform="translate(250,277)"
+                  d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+            <div class="flow-stage" aria-hidden="true">
+              <span data-pos="62.8,14">New lead</span>
+              <span data-pos="62.8,47.3">Score &amp; qualify</span>
+              <span data-pos="18.1,100" data-align="mid">CRM</span>
+              <span data-pos="50,100" data-align="mid">SMS</span>
+              <span data-pos="81.8,100" data-align="mid">Slack</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figures, tucked under the hero instead of a separate band -->
+        <dl class="stats" data-reveal style="transition-delay: 220ms">
+          <div>
+            <dt
+              class="label"
+              style="position: absolute; opacity: 0; pointer-events: none"
+            >
+              Typical setup time
+            </dt>
+            <dd class="stat-value nums">&lt; 30 min</dd>
+            <dd class="stat-label">typical setup time</dd>
+          </div>
+          <div>
+            <dt
+              class="label"
+              style="position: absolute; opacity: 0; pointer-events: none"
+            >
+              Support with every purchase
+            </dt>
+            <dd class="stat-value nums">30 days</dd>
+            <dd class="stat-label">support with every purchase</dd>
+          </div>
+          <div>
+            <dt
+              class="label"
+              style="position: absolute; opacity: 0; pointer-events: none"
+            >
+              White-label client deploys
+            </dt>
+            <dd class="stat-value nums">Unlimited</dd>
+            <dd class="stat-label">white-label client deploys</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ========================================================= Featured -->
+      <section class="section container">
+        <div data-reveal>
+          <div class="section-head">
+            <h2>Start here</h2>
+            <a class="section-action" href="#catalog">
+              Full catalogue
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="featured-grid" data-reveal style="transition-delay: 100ms">
+          <!-- Spotlight: sable panel, the one place the comb goes dark -->
+          <a
+            class="spotlight"
+            href="https://izmair.gumroad.com/l/lead-qualification-and-auto-responder"
+          >
+            <span
+              class="honeycomb comb-honey comb-sable"
+              aria-hidden="true"
+            ></span>
+            <h3>Lead Qualification &amp; Auto-Responder</h3>
+            <p class="tagline">
+              Every new lead is scored, qualified, and answered by SMS and email
+              — within a minute of reaching out.
+            </p>
+            <ul>
+              <li>
+                <svg
+                  class="check"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 7.5 5.5 10.5 11.5 4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                n8n workflow JSON, ready to import
+              </li>
+              <li>
+                <svg
+                  class="check"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 7.5 5.5 10.5 11.5 4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Setup guide with screenshots (PDF)
+              </li>
+              <li>
+                <svg
+                  class="check"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 7.5 5.5 10.5 11.5 4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Editable qualification criteria and scoring prompt
+              </li>
+            </ul>
+            <div class="foot">
+              <span class="price nums">$49</span>
+            </div>
+          </a>
+
+          <div class="catalog-grid" style="gap: 1.25rem; margin-top: 0">
+            <!-- Two featured cards, stacked in one column beside the spotlight -->
+            <a
+              class="card"
+              href="https://izmair.gumroad.com/l/social-media-scheduler"
+            >
+              <div class="top">
+                <span class="chip">Productivity</span>
+                <span class="price nums">$39</span>
+              </div>
+              <h3>Social Media Scheduler</h3>
+              <p class="tagline">
+                One idea in, a week of on-brand posts out — drafted by AI,
+                approved in Slack, scheduled across every channel.
+              </p>
+              <div class="foot">
+                <span class="view">
+                  View
+                  <svg
+                    class="arrow"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <a
+              class="card"
+              href="https://izmair.gumroad.com/l/ai-meeting-notetaker"
+            >
+              <div class="top">
+                <span class="chip">Productivity</span>
+                <span class="price nums">$45</span>
+              </div>
+              <h3>AI Meeting Notetaker</h3>
+              <p class="tagline">
+                Every call ends with a summary, action items, and follow-ups —
+                already where they belong, before the next meeting starts.
+              </p>
+              <div class="foot">
+                <span class="view">
+                  View
+                  <svg
+                    class="arrow"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== Catalogue -->
+      <section class="section container" id="catalog">
+        <div class="section-head">
+          <div>
+            <h2>The catalogue</h2>
+            <p class="lead">
+              Five machines, each with a written setup guide and thirty days of
+              support. Every listing links to its product page on Gumroad —
+              instant delivery, one-time purchase.
+            </p>
+          </div>
+          <span class="label" style="color: var(--ink-faint)">05 machines</span>
+        </div>
+
+        <div class="catalog-grid" data-reveal>
+          <a
+            class="card"
+            href="https://izmair.gumroad.com/l/lead-qualification-and-auto-responder"
+          >
+            <div class="top">
+              <span class="chip">Sales</span>
+              <span class="price nums">$49</span>
+            </div>
+            <h3>Lead Qualification &amp; Auto-Responder</h3>
+            <p class="tagline">
+              Every new lead is scored, qualified, and answered by SMS and email
+              — within a minute of reaching out.
+            </p>
+            <div class="foot">
+              <span class="view">
+                View
+                <svg
+                  class="arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a
+            class="card"
+            href="https://izmair.gumroad.com/l/business-lead-scraper"
+          >
+            <div class="top">
+              <span class="chip">Sales</span>
+              <span class="price nums">$59</span>
+            </div>
+            <h3>Business Lead Scraper</h3>
+            <p class="tagline">
+              A fresh, deduplicated list of real, verified leads — delivered to
+              your sheet or CRM on a schedule, with zero copy-paste.
+            </p>
+            <div class="foot">
+              <span class="view">
+                View
+                <svg
+                  class="arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a
+            class="card"
+            href="https://izmair.gumroad.com/l/ai-meeting-notetaker"
+          >
+            <div class="top">
+              <span class="chip">Productivity</span>
+              <span class="price nums">$45</span>
+            </div>
+            <h3>AI Meeting Notetaker</h3>
+            <p class="tagline">
+              Every call ends with a summary, action items, and follow-ups —
+              already where they belong, before the next meeting starts.
+            </p>
+            <div class="foot">
+              <span class="view">
+                View
+                <svg
+                  class="arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a
+            class="card"
+            href="https://izmair.gumroad.com/l/social-media-scheduler"
+          >
+            <div class="top">
+              <span class="chip">Productivity</span>
+              <span class="price nums">$39</span>
+            </div>
+            <h3>Social Media Scheduler</h3>
+            <p class="tagline">
+              One idea in, a week of on-brand posts out — drafted by AI,
+              approved in Slack, scheduled across every channel.
+            </p>
+            <div class="foot">
+              <span class="view">
+                View
+                <svg
+                  class="arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a
+            class="card"
+            href="https://izmair.gumroad.com/l/social-media-dm-responder"
+          >
+            <div class="top">
+              <span class="chip">Sales</span>
+              <span class="price nums">$49</span>
+            </div>
+            <h3>Social Media DM Responder</h3>
+            <p class="tagline">
+              Every DM answered in minutes, in your voice, 24/7 — and
+              sales-ready conversations land in your inbox, not your
+              competitors'.
+            </p>
+            <div class="foot">
+              <span class="view">
+                View
+                <svg
+                  class="arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================= How it works -->
+      <section class="section container">
+        <div class="steps-panel" data-reveal>
+          <span
+            class="honeycomb comb-line comb-steps"
+            aria-hidden="true"
+          ></span>
+          <div class="inner">
+            <p class="eyebrow label">Three steps</p>
+            <h2>From download to running in half an hour</h2>
+
+            <ol class="steps-list">
+              <li class="step">
+                <span class="step-rail" aria-hidden="true"></span>
+                <span class="hex-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 44">
+                    <path
+                      class="wall honey"
+                      d="M20 1.5 37.5 11.75v20.5L20 42.5 2.5 32.25v-20.5L20 1.5Z"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span class="label honey">1</span>
+                </span>
+                <h3>Buy and download</h3>
+                <p>
+                  Instant delivery: the workflow JSON plus a setup guide written
+                  by the person who built it.
+                </p>
+              </li>
+              <li class="step">
+                <span class="step-rail" aria-hidden="true"></span>
+                <span class="hex-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 44">
+                    <path
+                      class="wall"
+                      d="M20 1.5 37.5 11.75v20.5L20 42.5 2.5 32.25v-20.5L20 1.5Z"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span class="label">2</span>
+                </span>
+                <h3>Import and connect</h3>
+                <p>
+                  Import into your n8n — cloud or self-hosted — and connect your
+                  own accounts. Most setups take under thirty minutes.
+                </p>
+              </li>
+              <li class="step">
+                <span class="hex-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 44">
+                    <path
+                      class="wall"
+                      d="M20 1.5 37.5 11.75v20.5L20 42.5 2.5 32.25v-20.5L20 1.5Z"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                  <span class="label">3</span>
+                </span>
+                <h3>Let it run</h3>
+                <p>
+                  The workflow starts earning its keep from day one. If you get
+                  stuck, thirty days of email support come with it.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== FAQ -->
+      <section class="section container">
+        <div class="faq-grid">
+          <div class="faq-sticky" data-reveal>
+            <h2>Questions we actually get</h2>
+            <p>
+              Anything else,
+              <a class="text-link" href="#contact">send us a message</a> — a
+              person replies.
+            </p>
+          </div>
+
+          <div data-reveal style="transition-delay: 100ms">
+            <div class="accordion">
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  I&rsquo;m not technical — can I still set this up?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Yes. Import the workflow, follow the screenshot guide, and
+                  connect your accounts — that&rsquo;s the whole job. Anything
+                  you might want to change later, like prompts or message
+                  templates, is written in plain English. No code anywhere.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  Are there any monthly fees after I buy?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Not from us — you pay once and the workflow is yours forever,
+                  updates included. The only running costs are the accounts for
+                  the tools it connects to, and most of those have free tiers.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  Will it work with the tools I already use?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Each listing shows exactly which apps it connects — email,
+                  CRM, store, and so on. If yours are different, reach out
+                  through the contact page and we&rsquo;ll re-point the workflow
+                  at your stack.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  How fast can I have it running?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Most buyers go from download to live in under thirty minutes.
+                  You&rsquo;re connecting accounts and following screenshots,
+                  not building anything from scratch.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  What happens if I can&rsquo;t get it working?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  You get thirty days of email support from the person who built
+                  it — reply to your delivery email and we&rsquo;ll fix it with
+                  you until it runs.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  What lands in my inbox after checkout?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Instantly: the ready-to-import workflow file, a setup guide
+                  with screenshots, and editable prompts and templates.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  If I resell this, can clients tell it&rsquo;s a template?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  No. Every purchase includes white-label rights — strip our
+                  name, put yours on it, and deploy it for as many clients as
+                  you like. No per-client fees, no attribution, no watermarks.
+                </div>
+              </details>
+              <details class="acc-item">
+                <summary class="acc-trigger">
+                  Does my data pass through your servers?
+                  <span class="acc-indicator" aria-hidden="true">
+                    <svg class="acc-chevron" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M4 6.5 8 10.5l4-4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="acc-content">
+                  Never. The workflow runs entirely inside your own accounts —
+                  we never see your leads, emails, or customer data.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== Contact -->
+      <section class="section container" id="contact">
+        <div class="contact-grid">
+          <div class="contact-intro" data-reveal>
+            <p class="eyebrow label">Contact</p>
+            <h2>Talk to a person.</h2>
+            <p>
+              Ask about an automation, commission a custom build, or get help
+              with something you bought. Every message lands with a person, not
+              a queue.
+            </p>
+          </div>
+
+          <div data-reveal style="transition-delay: 120ms">
+            <!-- Delivered via FormSubmit's AJAX API, posted straight from the
+                     visitor's browser — see the script at the bottom of this page. -->
+            <form class="contact-form" id="contact-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Ada Lovelace"
+                  />
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxlength="200"
+                    autocomplete="email"
+                    placeholder="you@company.com"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-message">What can we help with?</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows="6"
+                  placeholder="The process you want automated, the tools it should connect, or the order you need help with&hellip;"
+                ></textarea>
+              </div>
+
+              <!-- Honeypot: hidden from people, tempting to bots. -->
+              <div
+                aria-hidden="true"
+                style="
+                  position: absolute;
+                  left: -9999px;
+                  width: 1px;
+                  height: 1px;
+                  overflow: hidden;
+                "
+              >
+                <label for="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <div class="form-foot">
+                <button
+                  class="btn btn-primary btn-lg"
+                  type="submit"
+                  id="form-submit"
+                >
+                  Send message
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <p class="form-note">
+                  <svg
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.5 7.5 5.5 10.5 11.5 4"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Replies within one business day
+                </p>
+              </div>
+            </form>
+
+            <!-- Shown after a successful send -->
+            <div class="sent-panel" id="sent-panel" hidden>
+              <img
+                class="izmair-logo"
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAAD5CAYAAAD7hqMjAAAAAXNSR0IArs4c6QAAAQhlWElmTU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAExAAIAAAA5AAAAcgE7AAIAAAANAAAArIdpAAQAAAABAAAAugAAAAAAAABgAAAAAQAAAGAAAAABQ2FudmEgZG9jPURBSFJ5NzlOS2lBIHVzZXI9VUFHOWJsbUhpTTQgYnJhbmQ9QkFHOWJya2hOM1kAAEFtbWFyYWluY29kZQAAAAaQAAAHAAAABDAyMTCRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAAPegAwAEAAAAAQAAAPkAAAAAnSZFewAAAAlwSFlzAAAOxAAADsQBlSsOGwAACIlpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6QXR0cmliPSJodHRwOi8vbnMuYXR0cmlidXRpb24uY29tL2Fkcy8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT42NTUzNTwvZXhpZjpDb2xvclNwYWNlPgogICAgICAgICA8ZXhpZjpQaXhlbFhEaW1lbnNpb24+NTEyPC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6RXhpZlZlcnNpb24+MDIxMDwvZXhpZjpFeGlmVmVyc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjUxMjwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOkZsYXNoUGl4VmVyc2lvbj4wMTAwPC9leGlmOkZsYXNoUGl4VmVyc2lvbj4KICAgICAgICAgPGV4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjE8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT4yPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+MzwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpPjA8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2V4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgIDxkYzp0aXRsZT4KICAgICAgICAgICAgPHJkZjpBbHQ+CiAgICAgICAgICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+aXptYWlyIC0gMTwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpBbHQ+CiAgICAgICAgIDwvZGM6dGl0bGU+CiAgICAgICAgIDxkYzpjcmVhdG9yPgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaT5BbW1hcmFpbmNvZGU8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2RjOmNyZWF0b3I+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDx0aWZmOlhSZXNvbHV0aW9uPjk2PC90aWZmOlhSZXNvbHV0aW9uPgogICAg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"
+                width="30"
+                height="30"
+                alt=""
+                aria-hidden="true"
+              />
+              <h2>Message sent.</h2>
+              <p>
+                Thanks for writing in — a person reads every message, and
+                you&rsquo;ll hear back within one business day.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================== Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img
+              class="izmair-logo"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAAD5CAYAAAD7hqMjAAAAAXNSR0IArs4c6QAAAQhlWElmTU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAExAAIAAAA5AAAAcgE7AAIAAAANAAAArIdpAAQAAAABAAAAugAAAAAAAABgAAAAAQAAAGAAAAABQ2FudmEgZG9jPURBSFJ5NzlOS2lBIHVzZXI9VUFHOWJsbUhpTTQgYnJhbmQ9QkFHOWJya2hOM1kAAEFtbWFyYWluY29kZQAAAAaQAAAHAAAABDAyMTCRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAAPegAwAEAAAAAQAAAPkAAAAAnSZFewAAAAlwSFlzAAAOxAAADsQBlSsOGwAACIlpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6QXR0cmliPSJodHRwOi8vbnMuYXR0cmlidXRpb24uY29tL2Fkcy8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT42NTUzNTwvZXhpZjpDb2xvclNwYWNlPgogICAgICAgICA8ZXhpZjpQaXhlbFhEaW1lbnNpb24+NTEyPC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6RXhpZlZlcnNpb24+MDIxMDwvZXhpZjpFeGlmVmVyc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjUxMjwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOkZsYXNoUGl4VmVyc2lvbj4wMTAwPC9leGlmOkZsYXNoUGl4VmVyc2lvbj4KICAgICAgICAgPGV4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjE8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT4yPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+MzwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpPjA8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2V4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgIDxkYzp0aXRsZT4KICAgICAgICAgICAgPHJkZjpBbHQ+CiAgICAgICAgICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+aXptYWlyIC0gMTwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpBbHQ+CiAgICAgICAgIDwvZGM6dGl0bGU+CiAgICAgICAgIDxkYzpjcmVhdG9yPgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaT5BbW1hcmFpbmNvZGU8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2RjOmNyZWF0b3I+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDx0aWZmOlhSZXNvbHV0aW9uPjk2PC90aWZmOlhSZXNvbHV0aW9uPgogICAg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"
+              width="18"
+              height="18"
+              alt=""
+              aria-hidden="true"
+            />
+            <span class="footer-brand-name"
+              >izmair<span class="brand-dot">.</span></span
+            >
+          </div>
+          <p class="footer-blurb">
+            n8n workflows you import, connect, and run on your own instance —
+            each with a written setup guide and thirty days of support.
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Catalogue">
+          <h2 class="label">Catalogue</h2>
+          <ul>
+            <li><a href="#catalog">All automations</a></li>
+            <li><a href="#catalog">Sales</a></li>
+            <li><a href="#catalog">Productivity</a></li>
+            <li><a href="#catalog">E-commerce</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="label">Get in touch</h2>
+          <ul>
+            <li><a href="#contact">Contact us</a></li>
+            <li><a href="#contact">Commission a custom build</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="nums">&copy; 2026 izmair</p>
+        <p>Built with n8n. Runs on your instance, not ours.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- flow diagram node labels ----------
+       Positioned from the svg's actual content box so they stay glued to
+       the node glyphs at any panel width. The svg carries CSS padding
+       (it is .hero-flow), so the letterbox math must run against the
+       padding-box content area: scale = min(contentW/320, contentH/336),
+       and the content sits at padL/padT plus any centering slack. */
+        function layoutFlowStage() {
+          var stage = document.querySelector(".flow-stage");
+          if (!stage) return;
+          var panel = stage.parentNode;
+          var svg = panel.querySelector("svg.hero-flow");
+          if (!svg || svg.clientWidth === 0) return;
+          var vb = 336;
+          var cs = getComputedStyle(svg);
+          var padL = parseFloat(cs.paddingLeft) || 0;
+          var padT = parseFloat(cs.paddingTop) || 0;
+          var padR = parseFloat(cs.paddingRight) || 0;
+          var padB = parseFloat(cs.paddingBottom) || 0;
+          var cw = svg.clientWidth - padL - padR;
+          var ch = svg.clientHeight - padT - padB;
+          var scale = Math.min(cw / 320, ch / vb);
+          var contentW = 320 * scale;
+          var contentH = vb * scale;
+          var pRect = panel.getBoundingClientRect();
+          var sRect = svg.getBoundingClientRect();
+          var x =
+            sRect.left -
+            (pRect.left + panel.clientLeft) +
+            padL +
+            (cw - contentW) / 2;
+          var y =
+            sRect.top -
+            (pRect.top + panel.clientTop) +
+            padT +
+            (ch - contentH) / 2;
+          stage.style.left = x + "px";
+          stage.style.top = y + "px";
+          stage.style.width = contentW + "px";
+          stage.style.height = contentH + "px";
+          var spans = stage.querySelectorAll("span[data-pos]");
+          for (var i = 0; i < spans.length; i++) {
+            var pos = spans[i].dataset.pos.split(",");
+            var lx = parseFloat(pos[0]);
+            var ly = parseFloat(pos[1]);
+            spans[i].style.left = (contentW * lx) / 100 + "px";
+            spans[i].style.top =
+              (contentH * ly) / 100 - spans[i].offsetHeight / 2 + "px";
+            spans[i].style.transform =
+              spans[i].dataset.align === "mid" ? "translateX(-50%)" : "";
+          }
+        }
+        layoutFlowStage();
+        window.addEventListener("resize", layoutFlowStage);
+
+        /* ---------- mount reveals ---------- */
+        var revealEls = document.querySelectorAll("[data-reveal]");
+        if (revealEls.length) {
+          var reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+          if (reduced) {
+            revealEls.forEach(function (el) {
+              el.dataset.revealed = "true";
+            });
+          } else if ("IntersectionObserver" in window) {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                  var entry = entries[i];
+                  if (!entry.isIntersecting) continue;
+                  entry.target.dataset.revealed = "true";
+                  observer.unobserve(entry.target);
+                }
+              },
+              { rootMargin: "0px 0px -8% 0px" }
+            );
+            revealEls.forEach(function (el) {
+              observer.observe(el);
+            });
+          }
+        }
+
+        /* ---------- contact form: FormSubmit AJAX, posted straight from the
+       visitor's browser so their own IP carries the request ---------- */
+        var ENDPOINT = "https://formsubmit.co/ajax/ammariqbal043@gmail.com";
+
+        var form = document.getElementById("contact-form");
+        var errorBox = document.getElementById("form-error");
+        var submitBtn = document.getElementById("form-submit");
+        var sentPanel = document.getElementById("sent-panel");
+
+        if (form) {
+          // Gumroad's sanitizer strips the novalidate attribute; custom
+          // validation below replaces the browser's native bubbles.
+          form.noValidate = true;
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var data = new FormData(form);
+
+            var name = String(data.get("name") || "")
+              .trim()
+              .slice(0, 100);
+            var email = String(data.get("email") || "")
+              .trim()
+              .slice(0, 200);
+            var message = String(data.get("message") || "")
+              .trim()
+              .slice(0, 5000);
+            var website = String(data.get("website") || "");
+
+            errorBox.hidden = true;
+            if (!name) {
+              errorBox.textContent = "Please tell us your name.";
+              errorBox.hidden = false;
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              errorBox.textContent = "That email address doesn't look right.";
+              errorBox.hidden = false;
+              return;
+            }
+            if (message.length < 10) {
+              errorBox.textContent =
+                "Tell us a little more — a couple of sentences helps.";
+              errorBox.hidden = false;
+              return;
+            }
+
+            // Honeypot: pretend success without sending, so bots learn nothing.
+            if (website) {
+              showSent();
+              return;
+            }
+
+            var originalLabel = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Sending&hellip;";
+
+            fetch(ENDPOINT, {
+              method: "POST",
+              headers: {
+                "content-type": "application/json",
+                accept: "application/json"
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                message: message,
+                _subject: "[izmair] Message from " + name,
+                // Replies land with the person who wrote in.
+                _replyto: email,
+                _template: "table",
+                _captcha: "false"
+              })
+            })
+              .then(function (response) {
+                return response.json().catch(function () {
+                  return null;
+                });
+              })
+              .then(function (result) {
+                var success =
+                  result &&
+                  typeof result === "object" &&
+                  (result.success === true || result.success === "true");
+                if (!success) throw new Error("Delivery failed");
+                showSent();
+              })
+              .catch(function () {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalLabel;
+                errorBox.textContent =
+                  "Something went wrong sending your message — please try again in a moment.";
+                errorBox.hidden = false;
+              });
+          });
+        }
+
+        function showSent() {
+          form.hidden = true;
+          sentPanel.hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>
