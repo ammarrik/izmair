@@ -1,0 +1,155 @@
+{
+  "dm-responder": {
+    "file": "product-dm-responder.html",
+    "permalink": "social-media-dm-responder",
+    "name": "Social Media DM Responder",
+    "category": "Sales",
+    "price_fallback": "$49",
+    "cadence": "one-time",
+    "tagline": "Every DM answered in minutes, in your voice, 24/7 — and sales-ready conversations land in your inbox, not your competitors'.",
+    "narrative": [
+      "Your buyers are DMing you on Instagram, X, and Facebook — and you're either leaving them on read for hours (or days), or typing the same ten answers over and over. “How much?” “Do you ship here?” “Is this available?” The same questions, a hundred times a week. And the worst part: when a real buyer asks a question and gets radio silence, they don't wait — they buy from the next brand that answers fast.",
+      "This ready-to-import n8n workflow watches your social DMs and replies automatically with Claude AI — in your brand voice, using your FAQ, product details, and links. Routine questions get answered instantly, any time of day. Conversations that smell like a sale are flagged and forwarded to your Slack, so you jump in at the exact right moment. And every conversation is logged to your sheet or CRM, so no lead ever disappears into a DM thread again."
+    ],
+    "closer": "No code. Set up in about 20 minutes. Never leave a buyer on read again.",
+    "steps": [
+      "A new DM arrives on Instagram, X, or Facebook",
+      "Claude reads it and classifies the intent — question, lead, complaint, or spam",
+      "Routine questions get an instant answer in your brand voice",
+      "Sales-ready conversations ping your Slack with full context",
+      "Every conversation is logged to your sheet or CRM"
+    ],
+    "works_with": ["Instagram", "X", "Facebook", "Slack", "Google Sheets", "CRM"],
+    "includes": [
+      "n8n workflow JSON, ready to import",
+      "Setup guide with screenshots (PDF)",
+      "Editable brand-voice and FAQ prompt",
+      "Lead detection and Slack alert rules",
+      "Sheet + CRM conversation logging",
+      "30 days of email support"
+    ],
+    "related": ["business-lead-scraper", "lead-qualification-and-auto-responder", "social-media-scheduler"]
+  },
+  "scheduler": {
+    "file": "product-scheduler.html",
+    "permalink": "social-media-scheduler",
+    "name": "Social Media Scheduler",
+    "category": "Productivity",
+    "price_fallback": "$39",
+    "cadence": "one-time",
+    "tagline": "One idea in, a week of on-brand posts out — drafted by AI, approved in Slack, scheduled across every channel.",
+    "narrative": [
+      "Let's be honest: the reason you're not posting consistently isn't that you don't know your content matters. It's that there are five platforms, each with its own tone and format, and turning one idea into five platform-ready posts takes your whole afternoon. So you post once, maybe twice a week, and the algorithm punishes you for it.",
+      "This ready-to-import n8n workflow changes that. Drop a topic, link, or rough note into it, and Claude drafts platform-native posts for each of your channels — the right length, tone, and hashtags for every network. Drafts wait in an approval queue you review from Slack (one tap to approve), and approved posts are scheduled at your best-performing times and published automatically. Your engagement numbers roll up into a weekly report so you can see exactly what's working."
+    ],
+    "closer": "No code. Set up in about 20 minutes. Post like a team of five, by yourself.",
+    "steps": [
+      "You drop a topic, link, or note into the intake",
+      "Claude drafts platform-native posts for each channel",
+      "Drafts land in a Slack approval queue for review",
+      "Approved posts are scheduled at your best times",
+      "Engagement is tallied into a weekly report"
+    ],
+    "works_with": ["LinkedIn", "X", "Instagram", "Slack"],
+    "includes": [
+      "n8n workflow JSON, ready to import",
+      "Setup guide with screenshots (PDF)",
+      "Editable tone-of-voice and per-platform prompts",
+      "Approval queue with one-click publish from Slack",
+      "Weekly engagement report",
+      "30 days of email support"
+    ],
+    "related": ["social-media-dm-responder", "ai-meeting-notetaker", "business-lead-scraper"]
+  },
+  "notetaker": {
+    "file": "product-notetaker.html",
+    "permalink": "ai-meeting-notetaker",
+    "name": "AI Meeting Notetaker",
+    "category": "Productivity",
+    "price_fallback": "$45",
+    "cadence": "one-time",
+    "tagline": "Every call ends with a summary, action items, and follow-ups — already where they belong, before the next meeting starts.",
+    "narrative": [
+      "Let's be honest about how this goes. Your meeting ends, you tell yourself you'll write up the notes later, and then... you're rewatching 45 minutes of recording to figure out what was actually agreed. Deadlines slip because action items lived in someone's head. Follow-ups go out late, or not at all.",
+      "This ready-to-import n8n workflow makes that whole loop disappear. When a meeting ends, it picks up the recording, transcribes it, and turns it into a clean, structured summary: decisions made, action items with owners, open questions. The notes land in your workspace, action items become tasks, attendees get a recap email, and your CRM deal record is updated — automatically, minutes after the call ends."
+    ],
+    "closer": "No code. Set up in about 20 minutes. Never write meeting notes again.",
+    "steps": [
+      "Meeting ends and the recording is picked up automatically",
+      "Audio is transcribed with speaker labels",
+      "Claude distills decisions, action items, and open questions",
+      "Notes land in Notion and action items become tasks",
+      "Attendees receive a recap email"
+    ],
+    "works_with": ["Notion", "CRM", "Email"],
+    "includes": [
+      "n8n workflow JSON, ready to import",
+      "Setup guide with screenshots (PDF)",
+      "Structured summary template (decisions, actions, questions)",
+      "Recap email template",
+      "30 days of email support"
+    ],
+    "related": ["lead-qualification-and-auto-responder", "social-media-scheduler", "social-media-dm-responder"]
+  },
+  "scraper": {
+    "file": "product-scraper.html",
+    "permalink": "business-lead-scraper",
+    "name": "Business Lead Scraper",
+    "category": "Sales",
+    "price_fallback": "$59",
+    "cadence": "one-time",
+    "tagline": "A fresh, deduplicated list of real, verified leads — delivered to your sheet or CRM on a schedule, with zero copy-paste.",
+    "narrative": [
+      "Prospecting is supposed to be the fun part. Instead, you spend afternoons tab-switching between Google Maps and your CRM, hunting for emails, hoping they're still valid, and wondering if you already contacted this company last month.",
+      "This ready-to-import n8n workflow does that whole job for you. Point it at a niche and a location and it scrapes business listings on a schedule, enriches every company with website, email, and phone details, verifies the emails, and strips out everything you've already collected. You get a clean, qualified list in your sheet or CRM — ready for outreach."
+    ],
+    "closer": "No code. Set up in about 20 minutes. Then it runs on autopilot.",
+    "steps": [
+      "A scheduled trigger starts a scrape for your niche and location",
+      "Business listings are collected and parsed",
+      "Each company is enriched with website, email, and phone",
+      "Emails are verified and duplicates are removed",
+      "The clean list lands in your sheet or CRM, ready for outreach"
+    ],
+    "works_with": ["Google Maps", "Google Sheets", "HubSpot", "Email"],
+    "includes": [
+      "n8n workflow JSON, ready to import",
+      "Setup guide with screenshots (PDF)",
+      "Configurable niche, location, and schedule",
+      "Email verification and deduplication built in",
+      "Sheet + CRM export mappings",
+      "30 days of email support"
+    ],
+    "related": ["lead-qualification-and-auto-responder", "social-media-dm-responder", "ai-meeting-notetaker"]
+  },
+  "lead-qualification": {
+    "file": "product-lead-qualification.html",
+    "permalink": "lead-qualification-and-auto-responder",
+    "name": "Lead Qualification & Auto-Responder",
+    "category": "Sales",
+    "price_fallback": "$0+",
+    "cadence": "pay what you want",
+    "tagline": "Every new lead is scored, qualified, and answered by SMS and email — within a minute of reaching out.",
+    "narrative": [
+      "The stats are brutal and they haven't changed: the first business to respond wins the deal. When a lead reaches out and gets a same-minute, personalized reply, you close dramatically more of them. But nobody on a small team has time to answer every inbound lead instantly — so warm prospects go cold, and unqualified ones burn your salesperson's entire afternoon.",
+      "This ready-to-import n8n workflow fixes both sides of that. It catches every inbound lead from your forms or ads, uses Claude AI to score and qualify it against your criteria, and responds instantly on the channel they came in on — a personalized SMS and email that keeps the conversation warm. Qualified leads land in your CRM with their score attached, your team gets pinged, and unqualified ones get a polite nurture path instead of a salesperson's valuable time."
+    ],
+    "closer": "No code. Set up in about 20 minutes. Speed-to-lead, on autopilot.",
+    "steps": [
+      "A new lead arrives via webhook from your form or ad platform",
+      "Claude scores the lead against your qualification criteria",
+      "A personalized SMS and email go out within a minute",
+      "Qualified leads are created in your CRM with their score attached",
+      "Your sales channel gets an instant Slack notification"
+    ],
+    "works_with": ["Webhooks", "SMS", "Email", "Slack", "CRM"],
+    "includes": [
+      "n8n workflow JSON, ready to import",
+      "Setup guide with screenshots (PDF)",
+      "Editable qualification criteria and scoring prompt",
+      "SMS and email response templates",
+      "30 days of email support"
+    ],
+    "related": ["social-media-dm-responder", "business-lead-scraper", "ai-meeting-notetaker"]
+  }
+}

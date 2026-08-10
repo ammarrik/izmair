@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — izmair</title>
+    <meta
+      name="description"
+      content="Contact izmair about an automation, a custom build, or help with something you bought."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+
+        --canvas: oklch(0.968 0.008 82);
+        --surface: oklch(0.996 0.003 82);
+        --sunken: oklch(0.941 0.011 80);
+
+        --ink: oklch(0.235 0.014 55);
+        --ink-soft: oklch(0.499 0.016 58);
+        --ink-faint: oklch(0.638 0.014 60);
+
+        --line: oklch(0.891 0.011 78);
+        --line-strong: oklch(0.812 0.013 76);
+
+        --honey: oklch(0.818 0.148 78);
+        --honey-hover: oklch(0.771 0.152 72);
+        --on-honey: oklch(0.201 0.028 62);
+
+        --shadow-tint: 0.28 0.02 60;
+        --shadow-raised:
+          0 1px 2px oklch(var(--shadow-tint) / 0.05),
+          0 2px 6px -2px oklch(var(--shadow-tint) / 0.06);
+
+        --font-display:
+          "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+        --font-sans:
+          "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
+          "Segoe UI", sans-serif;
+        --font-mono:
+          "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+
+          --canvas: oklch(0.183 0.012 58);
+          --surface: oklch(0.228 0.013 58);
+          --sunken: oklch(0.152 0.011 58);
+
+          --ink: oklch(0.958 0.006 84);
+          --ink-soft: oklch(0.719 0.013 70);
+          --ink-faint: oklch(0.573 0.014 62);
+
+          --line: oklch(0.303 0.013 60);
+          --line-strong: oklch(0.397 0.014 60);
+
+          --honey: oklch(0.806 0.15 80);
+          --honey-hover: oklch(0.852 0.14 82);
+          --on-honey: oklch(0.201 0.028 62);
+
+          --shadow-tint: 0 0 0;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 4rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand img {
+        display: block;
+        width: 22px;
+        height: 22px;
+      }
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .brand-dot {
+        color: var(--honey);
+      }
+
+      .panel {
+        margin-top: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        background: var(--surface);
+        box-shadow: var(--shadow-raised);
+        padding: 2rem 1.75rem;
+      }
+      @media (min-width: 640px) {
+        .panel {
+          padding: 2.5rem;
+        }
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+      }
+
+      h1 {
+        margin: 0.75rem 0 0;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .lead {
+        margin: 0.75rem 0 0;
+        font-size: 0.9375rem;
+        line-height: 1.625;
+        color: var(--ink-soft);
+      }
+
+      form {
+        margin-top: 1.5rem;
+      }
+
+      .field-row {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .field-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        margin-top: 1.5rem;
+      }
+      .field-row .field {
+        margin-top: 0;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        margin-top: 0.5rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        padding: 0.625rem 0.875rem;
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        line-height: 1.625;
+        color: var(--ink);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 8rem;
+      }
+      .field input::placeholder,
+      .field textarea::placeholder {
+        color: var(--ink-faint);
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--honey);
+        box-shadow: 0 0 0 2px color-mix(in oklab, var(--honey) 40%, transparent);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 3rem;
+        padding-inline: 1.5rem;
+        border: none;
+        border-radius: 999px;
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-primary {
+        background: var(--honey);
+        color: var(--on-honey);
+        box-shadow: var(--shadow-raised);
+      }
+      .btn-primary:hover {
+        background: var(--honey-hover);
+      }
+
+      .form-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+
+      .form-note {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--ink-soft);
+      }
+      .form-note svg {
+        flex: 0 0 auto;
+        color: var(--honey);
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        margin-top: 1.5rem;
+        font-size: 0.875rem;
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+      .back:hover {
+        color: var(--ink);
+      }
+      .back svg {
+        flex: 0 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="brand" href="https://izmair.gumroad.com">
+        <img class="izmair-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPcAAAD5CAYAAAD7hqMjAAAAAXNSR0IArs4c6QAAAQhlWElmTU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAExAAIAAAA5AAAAcgE7AAIAAAANAAAArIdpAAQAAAABAAAAugAAAAAAAABgAAAAAQAAAGAAAAABQ2FudmEgZG9jPURBSFJ5NzlOS2lBIHVzZXI9VUFHOWJsbUhpTTQgYnJhbmQ9QkFHOWJya2hOM1kAAEFtbWFyYWluY29kZQAAAAaQAAAHAAAABDAyMTCRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAAPegAwAEAAAAAQAAAPkAAAAAnSZFewAAAAlwSFlzAAAOxAAADsQBlSsOGwAACIlpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6QXR0cmliPSJodHRwOi8vbnMuYXR0cmlidXRpb24uY29tL2Fkcy8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT42NTUzNTwvZXhpZjpDb2xvclNwYWNlPgogICAgICAgICA8ZXhpZjpQaXhlbFhEaW1lbnNpb24+NTEyPC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6RXhpZlZlcnNpb24+MDIxMDwvZXhpZjpFeGlmVmVyc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjUxMjwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOkZsYXNoUGl4VmVyc2lvbj4wMTAwPC9leGlmOkZsYXNoUGl4VmVyc2lvbj4KICAgICAgICAgPGV4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjE8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT4yPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+MzwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpPjA8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2V4aWY6Q29tcG9uZW50c0NvbmZpZ3VyYXRpb24+CiAgICAgICAgIDxkYzp0aXRsZT4KICAgICAgICAgICAgPHJkZjpBbHQ+CiAgICAgICAgICAgICAgIDxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+aXptYWlyIC0gMTwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpBbHQ+CiAgICAgICAgIDwvZGM6dGl0bGU+CiAgICAgICAgIDxkYzpjcmVhdG9yPgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaT5BbW1hcmFpbmNvZGU8L3JkZjpsaT4KICAgICAgICAgICAgPC9yZGY6U2VxPgogICAgICAgICA8L2RjOmNyZWF0b3I+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDx0aWZmOlhSZXNvbHV0aW9uPjk2PC90aWZmOlhSZXNvbHV0aW9uPgogICAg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" width="22" height="22" alt="" aria-hidden="true" />
+        <span class="brand-name">izmair<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="panel">
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to a human</h1>
+        <p class="lead">
+          Ask about an automation, commission a custom build, or get help with
+          something you bought. Every message lands with a person, not a queue.
+        </p>
+
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="https://formsubmit.co/ammariqbal043@gmail.com"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="[izmair] Contact form message" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://izmair.gumroad.com" />
+
+          <div class="field-row">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Ada Lovelace"
+              />
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                maxlength="200"
+                autocomplete="email"
+                placeholder="you@company.com"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">What can we help with?</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              rows="6"
+              placeholder="The process you want automated, the tools it should connect, or the order you need help with&hellip;"
+            ></textarea>
+          </div>
+
+          <!-- Honeypot: hidden from people, tempting to bots. -->
+          <div
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: -9999px;
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+            "
+          >
+            <label for="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="_honey"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">
+              Send message
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <p class="form-note">
+              <svg
+                viewBox="0 0 14 14"
+                fill="none"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 7.5 5.5 10.5 11.5 4"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Replies within one business day
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <a class="back" href="https://izmair.gumroad.com">
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+          <path
+            d="M13 8H3M7 4l-4 4 4 4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Back to izmair.gumroad.com
+      </a>
+    </div>
+
+    <script>
+      /* Pre-fill from the profile form, which opens this page with the
+         visitor's typed fields carried over as query params. */
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var name = params.get("name");
+        var email = params.get("email");
+        var message = params.get("message");
+        if (name) document.getElementById("contact-name").value = name;
+        if (email) document.getElementById("contact-email").value = email;
+        if (message) document.getElementById("contact-message").value = message;
+      })();
+    </script>
+  </body>
+</html>
